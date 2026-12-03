@@ -43,3 +43,5 @@ export const listOfStudents = [
   new StudentHolberton('Donald', 'Bush', class2019),
   new StudentHolberton('Jason', 'Sandler', class2019),
 ];
+
+export default listOfStudents;
