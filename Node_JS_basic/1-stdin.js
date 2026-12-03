@@ -1,18 +1,14 @@
-const readline = require('readline');
-
 process.stdout.write('Welcome to Holberton School, what is your name?\n');
+process.stdin.setEncoding('utf8');
 
-const input = readline.createInterface({
-  input: process.stdin,
-  crlfDelay: Infinity,
+process.stdin.on('readable', () => {
+  const name = process.stdin.read();
+  if (name !== null) {
+    const ending = name.endsWith('\n') ? '' : '\n';
+    process.stdout.write(`Your name is: ${name}${ending}`);
+  }
 });
 
-input.once('line', (name) => {
-  process.stdout.write(`Your name is: ${name}\n`);
-});
-
-input.once('close', () => {
+process.stdin.once('end', () => {
   process.stdout.write('This important software is now closing\n');
 });
-
-process.once('SIGINT', () => input.close());
