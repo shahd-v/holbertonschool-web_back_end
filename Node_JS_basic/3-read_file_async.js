@@ -8,22 +8,21 @@ function countStudents(path) {
         return;
       }
 
-      const students = content.trim().split('\n').slice(1)
-        .filter((line) => line.length > 0)
+      const students = content.split(/\r?\n/).slice(1)
+        .filter((line) => line.trim().length > 0)
         .map((line) => line.split(','));
-      const fields = {};
+      const fields = new Map();
 
-      students.forEach((student) => {
-        const field = student[3];
-        if (!fields[field]) fields[field] = [];
-        fields[field].push(student[0]);
+      students.forEach(([firstName, , , field]) => {
+        if (!fields.has(field)) fields.set(field, []);
+        fields.get(field).push(firstName);
       });
 
       const lines = [`Number of students: ${students.length}`];
-      Object.keys(fields).forEach((field) => {
-        lines.push(`Number of students in ${field}: ${fields[field].length}. List: ${fields[field].join(', ')}`);
+      fields.forEach((names, field) => {
+        lines.push(`Number of students in ${field}: ${names.length}. List: ${names.join(', ')}`);
       });
-      console.log(lines.join('\n'));
+      lines.forEach((line) => console.log(line));
       resolve(lines.join('\n'));
     });
   });
