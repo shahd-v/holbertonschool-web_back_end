@@ -1,0 +1,11 @@
+export default function createInt8TypedArray(length, position, value) {
+  const buffer = new ArrayBuffer(length);
+  const view = new DataView(buffer);
+
+  if (!Number.isInteger(position) || position < 0 || position >= view.byteLength) {
+    throw new Error('Position outside range');
+  }
+
+  view.setInt8(position, value);
+  return view;
+}
